@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Robot AR | Marcador HIRO Profesional</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0IM+pG1A7QjF7h5p" crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+    <style>
+        /* Restablecimiento básico */
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+        }
+
+        /* Ocultar elementos de depuración de AR.js */
+        #arjsDebugUIContainer {
+            display: none !important;
+        }
+
+        /* Estilos de la Escena AR para asegurar que ocupe toda la pantalla */
+        a-scene {
+            position: absolute !important;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* Interfaz Superior (Header UI) */
+        .header-ui {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Ajustes al Card de Bootstrap */
+        .header-ui .card {
+            background-color: rgba(2, 11, 28, 0.9) !important;
+            backdrop-filter: blur(8px);
+            max-width: 90%;
+            pointer-events: auto;
+        }
+
+        .header-ui .card-title {
+            letter-spacing: 0.1em;
+            font-size: 1rem;
+        }
+
+        /* Pie de página (Footer UI) */
+        .footer-ui {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header-ui p-3">
+        <div class="card shadow-lg bg-dark text-white border-primary border-2">
+            <div class="card-body py-2 px-4 text-center">
+                <h5 class="card-title fw-bold m-0 text-uppercase text-primary">Robot AR con Marcador</h5>
+                <p class="card-text m-0 fs-6">Apunta al patrón HIRO para ver el modelo 🤖</p>
+            </div>
+        </div>
+    </div>
+    
+    <a-scene
+        embedded
+        arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;"
+        vr-mode-ui="enabled: false">
+
+        <a-marker preset="hiro">
+            
+            <a-entity
+                id="modelo-robot"
+                gltf-model="url(RobotExpressive.glb)" 
+                position="0 0 0"
+                rotation="-90 0 0" 
+                scale="0.05 0.05 0.05">
+            </a-entity>
+
+        </a-marker>
+
+        <a-entity camera></a-entity>
+    </a-scene>
+
+    <div class="footer-ui fixed-bottom text-center p-2">
+        <span class="text-white-50 small">Proyecto AR | Modelo: RobotExpressive.glb | Desarrollado con AR.js y Bootstrap 5</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
